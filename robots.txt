@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://covuavn.github.io/youtube/sitemap.xml
