@@ -111,7 +111,11 @@ render('blog/','Blog','Blog Cờ Tướng', 'Học luật cờ tướng, đọc 
 for slug,title,tag,desc in articles:
  p=root/'manuscript'/f'{slug}.html'
  assert p.is_file(),p
- body=p.read_text(encoding='utf-8').replace('href="../../video/"','href="/youtube/video/"')
+ raw=p.read_text(encoding='utf-8')
+ assert raw.startswith('<!doctype html>') and '<meta name="robots" content="noindex">' in raw, p
+ _, body=raw.split('<!-- BEGIN MANUSCRIPT -->\n',1)
+ body, _=body.rsplit('\n<!-- END MANUSCRIPT -->',1)
+ body=body.replace('href="../../video/"','href="/youtube/video/"')
  if slug=='doc-ky-pho':
   body+='<p>Nếu chuyển sang bàn cờ vua, xem <a href="/video/blog/cach-doc-pgn-khi-xem-co-vua/">cách đọc PGN khi xem cờ vua</a>; đó là hệ ký hiệu khác, không dùng tiến, thoái và bình.</p>'
  other=next(group for _,group in editorial_groups if slug in group)
