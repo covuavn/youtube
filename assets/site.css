@@ -9,3 +9,9 @@
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}[hidden]{display:none!important}
 .feature-video .media-grid{grid-template-columns:minmax(0,620px)}.media-card img{opacity:.86}.media-card .note:empty{display:none}.media-main .band{padding-top:1.9rem}.faq summary,.reader details summary{cursor:pointer}.reader dt{margin:.65rem 0 .12rem}.reader dd{margin:0 0 .5rem 1rem}.reader code{background:#ebddc2;padding:.1em .25em}.media-main .media-card .short{max-width:none;aspect-ratio:4/5}
 @media(max-width:480px){.media-main .media-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.media-main .feature-video .media-grid{grid-template-columns:minmax(0,1fr)}.media-main .media-card h3{font-size:1.1rem}.media-main .media-card>a{font-size:.85rem}.media-main .play{padding-inline:.35rem;font-size:.88rem}}
+
+.jump-links{display:flex;flex-wrap:wrap;gap:.6rem;margin-block:1rem 0}
+.jump-links a{display:inline-flex;align-items:center;min-height:44px;padding:.4rem .85rem;border:1px solid currentColor;border-radius:4px}
+#van-dai,#the-co-video,#hoc-cung-video{scroll-margin-top:6rem}
+.breadcrumb{display:flex;gap:.5rem;flex-wrap:wrap;padding-block:1rem 0;font-size:.875rem}
+.read-next{border-top:1px solid currentColor;margin-top:2.5rem;padding-top:.8rem}

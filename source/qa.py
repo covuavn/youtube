@@ -13,7 +13,7 @@ root=Path(sys.argv[1] if len(sys.argv)>1 else 'dist').resolve()
 sitemap={x.text for x in ET.fromstring((root/'sitemap.xml').read_text()).iter() if x.tag.endswith('}loc')}
 files={str(p.relative_to(root)):p for p in root.rglob('*') if p.is_file()}
 pages=[p for k,p in files.items() if k.endswith('index.html')]
-assert len(pages)==len(sitemap)==11, (len(pages),len(sitemap))
+assert len(pages)==len(sitemap)==21, (len(pages),len(sitemap))
 def rel(p):return str(p.relative_to(root)).removesuffix('index.html')
 for f in pages:
  src=f.read_text(); url='https://covuavn.github.io/youtube/'+rel(f)
@@ -61,11 +61,15 @@ with TemporaryDirectory(prefix='xq-test-') as work:
    page.locator('summary').click()
    assert page.locator('details').get_attribute('open') is not None
    page.goto(url+'video/')
+   assert page.locator('.jump-links a').count()==3
+   page.get_by_role('link',name='Đọc cùng video',exact=True).click()
+   assert page.url.endswith('#hoc-cung-video')
+   if width==390:page.screenshot(path='/tmp/xq-video-editorial.png',full_page=True)
    assert page.locator('button[data-video]').count()==15
    assert page.locator('iframe').count()==0 and not frame_calls
    page.locator('button[data-video="GOjmkF4woSc"]').click()
    assert page.locator('iframe').get_attribute('src') == 'https://www.youtube-nocookie.com/embed/GOjmkF4woSc?autoplay=1'
    assert page.locator('iframe').count()==1
    page.close()
-  print('PASS: 11 pages incl SEO, sitemap, all internal links; 3 widths; nav + escape; puzzle details; 15 video cards, zero eager embeds and verified click')
+  print('PASS: 21 pages incl SEO, sitemap, all internal links; 3 widths; nav + escape; puzzle details; 15 video cards, zero eager embeds and verified click')
  serve.shutdown()
